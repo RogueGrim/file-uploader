@@ -1,0 +1,9 @@
+<div>
+    <% if(locals.errors){ %>
+        <ul>
+            <% errors.forEach(err =>{ %>
+                <li><%= err %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+</div>
