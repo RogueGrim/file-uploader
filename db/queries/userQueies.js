@@ -1,11 +1,14 @@
-const { prisma } = require("../../lib/prisma");
+const prisma = require("../../lib/prisma");
 const { Role } = require("../../generated/prisma");
+const bcrypt = require("bcryptjs");
 
 async function createUser(data) {
+    const hashedPass = await bcrypt.hash(data.password, 10);
+
     await prisma.user.create({
         data: {
             username: data.username,
-            password: data.password,
+            password: hashedPass,
             role: Role.USER,
             profile: {
                 create: {

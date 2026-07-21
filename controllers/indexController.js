@@ -1,4 +1,4 @@
-const { passport } = require("../configs/authentication");
+const passport = require("../configs/authentication");
 const db = require("../db/queries/userQueies");
 
 //renders the index page
@@ -17,7 +17,7 @@ function register(req, res) {
 }
 
 //handle registration data
-async function newUser(req, res) {
+async function newUser(req, res, next) {
     const data = req.body;
     try {
         await db.createUser(data);
@@ -28,12 +28,21 @@ async function newUser(req, res) {
     }
 }
 //used for passport authentication
-async function authenticateUser(req, res) {
+async function authenticateUser(req, res, next) {
     passport.authenticate("local", {
-        successRedirect: "/",
+        successRedirect: "/dashboard",
         failureRedirect: "/login",
         failureMessage: true,
-    })(req, res);
+    })(req, res, next);
+}
+
+function logout(req, res, next) {
+    req.logout(err => {
+        if (err) {
+            return next(err);
+        }
+        res.redirect("/");
+    });
 }
 
 module.exports = {
