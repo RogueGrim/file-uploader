@@ -38,7 +38,16 @@ model Profile {
   user        User    @relation(fields: [userId], references: [id]) 
   userId      Int     @unique //unique because 1 profile can have only 1 user
   files       Files[] //expects multiple files
+  folders     Folder[] //expects multiple folders
 
+}
+
+model Folder {
+  id      Int        @id @default(autoincrement())
+  name    String
+  user    Profile    @relation(fields:[userId], references: [id])
+  userId  Int        
+  files   Files[]   //expects multiple files
 }
 
 //file model can have multiple files for a single user
@@ -47,7 +56,9 @@ model Files {
   uploaded_at   DateTime   @default(now())
   file_link     String
   user          Profile    @relation(fields: [userId], references: [id])
-  userId        Int         //no unique relation for multiple files
+  userId        Int       //no unique relation for multiple files
+  folder        Folder?   @relation(fields: [folderId], references: [id])     
+  folderId      Int?
 }
 
 enum Role {

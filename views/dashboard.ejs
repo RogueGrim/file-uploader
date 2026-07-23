@@ -4,18 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
+    <style>
+        .hidden{
+            display: none;
+        }
+    </style>
 </head>
 <body>
-    <% if(locals.user) { %>
-        <p> Welcome, <%= user.username %></p>
+    <%- include("./partials/navbar") %>
+    <% if(locals.profile) { %>
+        <p> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
+        <%- include("./partials/addfiles") %>
+        <%- include("./partials/addfolder") %>
+        <button class="addFolder">Add Folder</button>
     <% } else { %>
-        <div>
-            <h1>Please,</h1>
-            <a href="/login"><button>Login</button></a>
-            <h1>or</h1>
-            <a href="/register"><button>Register</button></a>
-        </div>
+        <h1>Please Log in</h1>
     <% } %>
 
 </body>
+    <script>
+        const button = document.querySelector(".addFolder");
+        const div = document.querySelector(".folderContainer")
+        button.addEventListener('click',() => {
+            console.log('click')
+            if(div.classList.contains("hidden")){
+                div.classList.remove("hidden")
+            }else{
+                div.classList.add("hidden")
+            }
+        })
+    </script>
 </html>

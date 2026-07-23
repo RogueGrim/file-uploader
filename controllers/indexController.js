@@ -48,6 +48,7 @@ function logout(req, res, next) {
 module.exports = {
     index,
     login,
+    logout,
     register,
     newUser,
     authenticateUser,

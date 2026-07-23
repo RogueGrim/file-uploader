@@ -2,6 +2,7 @@ const prisma = require("../../lib/prisma");
 const { Role } = require("../../generated/prisma");
 const bcrypt = require("bcryptjs");
 
+//functtion to create a new user in the db
 async function createUser(data) {
     const hashedPass = await bcrypt.hash(data.password, 10);
 
@@ -28,6 +29,15 @@ async function createUser(data) {
     });
 }
 
+//function to get profile by id
+async function getProfile(id) {
+    const profile = await prisma.profile.findUnique({
+        where: { userId: id },
+    });
+    return profile;
+}
+
 module.exports = {
     createUser,
+    getProfile,
 };
