@@ -1,6 +1,4 @@
-const dashboardController = require("../controllers/dashboardController");
 const db = require("../db/queries/userQueries");
-
 //renders the dashboard
 async function dashboard(req, res) {
     let profile = null;

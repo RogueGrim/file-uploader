@@ -43,11 +43,12 @@ model Profile {
 }
 
 model Folder {
-  id      Int        @id @default(autoincrement())
-  name    String
-  user    Profile    @relation(fields:[userId], references: [id])
-  userId  Int        
-  files   Files[]   //expects multiple files
+  id           Int        @id @default(autoincrement())
+  createdAt    DateTime   @default(now())
+  name         String
+  profile      Profile    @relation(fields:[profileId], references: [id])
+  profileId    Int        
+  files        Files[]   //expects multiple files
 }
 
 //file model can have multiple files for a single user
@@ -55,8 +56,8 @@ model Files {
   id            Int        @id @default(autoincrement())
   uploaded_at   DateTime   @default(now())
   file_link     String
-  user          Profile    @relation(fields: [userId], references: [id])
-  userId        Int       //no unique relation for multiple files
+  profile       Profile    @relation(fields: [profileId], references: [id])
+  profileId     Int       //no unique relation for multiple files
   folder        Folder?   @relation(fields: [folderId], references: [id])     
   folderId      Int?
 }

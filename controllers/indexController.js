@@ -1,5 +1,5 @@
 const passport = require("../configs/authentication");
-const db = require("../db/queries/userQueies");
+const db = require("../db/queries/userQueries");
 
 //renders the index page
 function index(req, res) {

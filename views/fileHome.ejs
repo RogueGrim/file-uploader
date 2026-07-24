@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myfiles</title>
+    <style>
+        .hidden{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <%- include("./partials/navbar") %>
+    <% if(locals.profile) { %>
+        <p> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
+        <%- include("./partials/addfiles") %>
+        <%- include("./partials/addfolder") %>
+        <button class="addFolder">Add Folder</button>
+    <% } else { %>
+        <h1>Please Log in</h1>
+    <% } %>
+</body>
+    <script>
+        const button = document.querySelector(".addFolder");
+        const div = document.querySelector(".folderContainer")
+        button.addEventListener('click',() => {
+            console.log('click')
+            if(div.classList.contains("hidden")){
+                div.classList.remove("hidden")
+            }else{
+                div.classList.add("hidden")
+            }
+        })
+    </script>
+</html>

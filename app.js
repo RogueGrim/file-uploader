@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("node:path");
 const indexRouter = require("./routes/indexRoutes.js");
 const dashRouter = require("./routes/dashboardRoutes.js");
+const homeRouter = require("./routes/homeRoutes.js");
 const passport = require("passport");
 const session = require("express-session");
 const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
@@ -36,6 +37,7 @@ const PORT = 3000;
 
 app.use("/", indexRouter);
 app.use("/dashboard", dashRouter);
+app.use("/myfiles", homeRouter);
 
 app.listen(PORT, () => {
     console.log(`App listening on Port: ${PORT}`);
