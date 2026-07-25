@@ -1,0 +1,27 @@
+<div>
+    <% if(locals.files) { %>
+        <% files.forEach((file) => { %>
+            <div>
+                <h1><%= file.name %></h1>
+                <p><%= file.size %></p>
+                <p><%= file.uploadedAt %></p>
+            </div>
+        <% }) %>
+    <% } %>
+
+    <% if(locals.folders)  { %>
+        <% folders.forEach((folder) => { %>
+            <div>
+                <h1><%= folder.name %></h1>
+                <p><%= folder.createdAt %></p>
+            </div>
+                <% folder.files.forEach((file) => { %>
+                    <div>
+                        <h1><%= file.name %></h1>
+                        <p><%= file.size %></p>
+                        <p><%= file.uploadedAt %></p>
+                    </div>
+                <% }) %>
+        <% }) %>
+    <% } %>
+</div>

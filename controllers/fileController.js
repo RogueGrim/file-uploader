@@ -3,10 +3,13 @@ const fileDb = require("../db/queries/fileQueries");
 
 async function renderFiles(req, res) {
     let profile = null;
+    let data = null;
     if (req.user) {
         profile = await db.getProfile(req.user.id);
+        data = await fileDb.getAllFiles(req.user.id);
     }
-    res.render("fileHome", { profile: profile });
+    console.log(data);
+    res.render("fileHome", { profile: profile, files: data[0].files, folders: data[0].folders });
 }
 
 async function createFolder(req, res) {
@@ -22,7 +25,12 @@ async function createFolder(req, res) {
     }
 }
 
+async function uploadFile(req, res) {
+    console.log(req.file, req.body);
+    res.redirect("/myfiles");
+}
 module.exports = {
     createFolder,
     renderFiles,
+    uploadFile,
 };

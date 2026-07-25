@@ -1,4 +1,4 @@
-const { prisma } = require("../lib/prisma.js");
+const prisma = require("../lib/prisma.js");
 const { Role } = require("../generated/prisma");
 
 async function main() {
@@ -16,11 +16,9 @@ async function main() {
             },
         },
         include: {
-            profile: {
-                include: {
-                    files: true,
-                },
-            },
+            profile: true,
+            files: true,
+            folders: true,
         },
     });
 }

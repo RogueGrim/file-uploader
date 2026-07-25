@@ -25,7 +25,9 @@ model User {
   username  String    @unique
   password  String
   role      Role      @default(USER)
-  profile   Profile?    
+  profile   Profile?
+  files     File[]
+  folders   Folder[]    
 }
 
 //profile model every profile will have 1 user and many files
@@ -37,28 +39,28 @@ model Profile {
   //the foreign key is stored in userId it refrences id from User
   user        User    @relation(fields: [userId], references: [id]) 
   userId      Int     @unique //unique because 1 profile can have only 1 user
-  files       Files[] //expects multiple files
-  folders     Folder[] //expects multiple folders
-
 }
-
 model Folder {
   id           Int        @id @default(autoincrement())
   createdAt    DateTime   @default(now())
   name         String
-  profile      Profile    @relation(fields:[profileId], references: [id])
-  profileId    Int        
-  files        Files[]   //expects multiple files
+  user         User       @relation(fields: [userId], references: [id])
+  userId       Int                
+  files        File[]   //expects multiple files
 }
 
 //file model can have multiple files for a single user
-model Files {
+model File {
   id            Int        @id @default(autoincrement())
-  uploaded_at   DateTime   @default(now())
-  file_link     String
-  profile       Profile    @relation(fields: [profileId], references: [id])
-  profileId     Int       //no unique relation for multiple files
-  folder        Folder?   @relation(fields: [folderId], references: [id])     
+  uploadedAt   DateTime    @default(now())
+  name          String
+  size          Int
+  type          String
+  encoding      String
+  url           String
+  user          User       @relation(fields: [userId], references: [id])
+  userId        Int
+  folder        Folder?    @relation(fields: [folderId], references: [id])     
   folderId      Int?
 }
 
