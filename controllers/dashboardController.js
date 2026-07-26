@@ -5,7 +5,7 @@ async function dashboard(req, res) {
     if (req.user) {
         profile = await db.getProfile(req.user.id);
     }
-    res.render("dashboard", { profile: profile });
+    res.render("dashboard", { profile: profile, user: req.user });
 }
 
 module.exports = {

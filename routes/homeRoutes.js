@@ -9,5 +9,7 @@ homeRouter.get("/", fileController.renderFiles);
 homeRouter.post("/addfolder", fileController.createFolder);
 //has multer middleware for uploading files
 homeRouter.post("/upload", upload.single("file"), fileController.uploadFile);
+homeRouter.get("/folder/:id", fileController.openFolder);
+homeRouter.get("/file/:id", fileController.openFile);
 
 module.exports = homeRouter;

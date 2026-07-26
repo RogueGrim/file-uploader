@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= data.name %></title>
+</head>
+<body>
+    <%-include("./partials/navbar") %>
+    <% data.files.forEach((file) => { %>
+        <div>
+            <a href="/myfiles/file/<%= file.id %>">
+                <h1><%= file.name %></h1>
+            </a>
+            <p><%= file.size %></p>
+            <p><%= file.uploadedAt %></p>
+        </div>
+    <% }) %>
+</body>
+</html>

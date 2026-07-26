@@ -8,8 +8,7 @@ async function renderFiles(req, res) {
         profile = await db.getProfile(req.user.id);
         data = await fileDb.getAllFiles(req.user.id);
     }
-    console.log(data);
-    res.render("fileHome", { profile: profile, files: data[0].files, folders: data[0].folders });
+    res.render("fileHome", { user: req.user, profile: profile, files: data[0].files, folders: data[0].folders });
 }
 
 async function createFolder(req, res) {
@@ -29,8 +28,27 @@ async function uploadFile(req, res) {
     console.log(req.file, req.body);
     res.redirect("/myfiles");
 }
+
+async function openFolder(req, res) {
+    const id = parseInt(req.params.id);
+    if (req.user) {
+        const data = await fileDb.getFolderFiles(id);
+        res.render("openFolder", { data: data, user: req.user });
+    }
+}
+
+async function openFile(req, res) {
+    const id = parseInt(req.params.id);
+    if (req.user) {
+        const data = await fileDb.getFileDetails(id);
+        console.log(data);
+        res.render("fileDetails", { file: data, user: req.user });
+    }
+}
 module.exports = {
     createFolder,
     renderFiles,
     uploadFile,
+    openFolder,
+    openFile,
 };
