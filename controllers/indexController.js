@@ -36,6 +36,7 @@ async function authenticateUser(req, res, next) {
     })(req, res, next);
 }
 
+//used to logout the user
 function logout(req, res, next) {
     req.logout(err => {
         if (err) {

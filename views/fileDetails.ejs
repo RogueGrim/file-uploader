@@ -13,6 +13,12 @@
             <p><%= file.type %></p>
             <p><%= file.encoding %></p>
             <p><%= file.uploadedAt %></p>
+            <div>
+                <button>Edit</button>
+                <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
+                    <button>Delete</button>
+                </form>
+            </div>
         </div>
     </body>
 </html>

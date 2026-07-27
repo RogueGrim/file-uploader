@@ -12,8 +12,7 @@
 </head>
 <body>
     <%- include("./partials/navbar") %>
-    <% if(locals.profile) { %>
-        <p> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
+    <% if(locals.user) { %>
         <%- include("./partials/addfiles") %>
         <%- include("./partials/addfolder") %>
         <button class="addFolder">Add Folder</button>

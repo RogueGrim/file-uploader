@@ -27,29 +27,37 @@ async function createFile(data) {
 }
 
 //query to delete folder by using folder Id
-async function deleteFolder(data) {
+async function deleteFolder(id) {
     await prisma.folder.delete({
         where: {
-            folderId: data.id,
+            folderId: id,
         },
     });
 }
 
 //query to delete file by using file Id
-async function deletefile(data) {
-    await prisma.files.delete({
+async function deletefile(id) {
+    await prisma.file.delete({
         where: {
-            id: data.id,
+            id: id,
         },
     });
 }
 
-//query to delete all files by using folder Id
-async function deleteAllFilesFromFromFolder(data) {
-    await prisma.files.deleteMany({
-        where: {
-            folderId: data.id,
-        },
+//query to delete all files and folder by using folder Id
+async function deleteFolderWithFiles(id) {
+    await prisma.$transaction(async tx => {
+        await tx.file.deleteMany({
+            where: {
+                folderId: id,
+            },
+        });
+
+        await tx.folder.delete({
+            where: {
+                id: id,
+            },
+        });
     });
 }
 
@@ -114,7 +122,7 @@ module.exports = {
     createFile,
     deleteFolder,
     deletefile,
-    deleteAllFilesFromFromFolder,
+    deleteFolderWithFiles,
     getAllFiles,
     getFileDetails,
     getFolderFiles,

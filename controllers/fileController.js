@@ -1,16 +1,15 @@
 const db = require("../db/queries/userQueries");
 const fileDb = require("../db/queries/fileQueries");
 
+//function to fetch all files
 async function renderFiles(req, res) {
-    let profile = null;
     let data = null;
     if (req.user) {
-        profile = await db.getProfile(req.user.id);
         data = await fileDb.getAllFiles(req.user.id);
     }
-    res.render("fileHome", { user: req.user, profile: profile, files: data[0].files, folders: data[0].folders });
+    res.render("fileHome", { user: req.user, files: data[0].files, folders: data[0].folders });
 }
-
+//crud function to create a folder
 async function createFolder(req, res) {
     const data = {
         id: req.user.id,
@@ -24,11 +23,13 @@ async function createFolder(req, res) {
     }
 }
 
+//upload file using multer middleware
 async function uploadFile(req, res) {
     console.log(req.file, req.body);
     res.redirect("/myfiles");
 }
 
+//render the folders files
 async function openFolder(req, res) {
     const id = parseInt(req.params.id);
     if (req.user) {
@@ -37,18 +38,70 @@ async function openFolder(req, res) {
     }
 }
 
+//render the files details
 async function openFile(req, res) {
     const id = parseInt(req.params.id);
     if (req.user) {
         const data = await fileDb.getFileDetails(id);
-        console.log(data);
         res.render("fileDetails", { file: data, user: req.user });
     }
 }
+
+//delete file using file Id
+async function deleteFile(req, res) {
+    const id = parseInt(req.params.id);
+    try {
+        const file = await fileDb.getFileDetails(id);
+        if (req.user.id == file.userId) {
+            await fileDb.deletefile(id);
+            res.redirect("/myfiles");
+        } else {
+            throw new Error("unable to delete file");
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(403).redirect("/myfiles");
+    }
+}
+
+//delete folder with all files using folder Id
+async function deleteFolderWithFiles(req, res) {
+    const id = parseInt(req.params.id);
+    try {
+        const folder = await fileDb.getFolderFiles(id);
+        if (req.user.id == folder.userId) {
+            await fileDb.deleteFolderWithFiles(id);
+            res.redirect("/myfiles");
+        } else {
+            throw new Error("unable to delete folder");
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(403).redirect("/myfiles");
+    }
+}
+//delete an empty folder
+async function deleteEmptyFolder(req, res) {
+    const id = parseInt(req.params.id);
+    try {
+        const folder = await fileDb.getFolderFiles(id);
+        if (req.user.id == folder.userId) {
+            await fileDb.deleteFolder(id);
+            res.redirect("/myfiles");
+        } else {
+            throw new Error("unable to delete folder");
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(403).redirect("/myfiles");
+    }
+}
+
 module.exports = {
     createFolder,
     renderFiles,
     uploadFile,
     openFolder,
     openFile,
+    deleteFile,
 };
