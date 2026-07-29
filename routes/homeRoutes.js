@@ -12,5 +12,6 @@ homeRouter.post("/upload", upload.single("file"), fileController.uploadFile);
 homeRouter.get("/folder/:id", fileController.openFolder);
 homeRouter.get("/file/:id", fileController.openFile);
 homeRouter.post("/file/deletefile/:id", fileController.deleteFile);
+homeRouter.post("/folder/delete/:id", fileController.deleteFolderWithFiles);
 
 module.exports = homeRouter;

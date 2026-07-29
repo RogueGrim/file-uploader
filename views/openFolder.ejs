@@ -7,6 +7,9 @@
 </head>
 <body>
     <%-include("./partials/navbar") %>
+    <% if(data.files.length == 0) { %>
+        <h1>Empty Folder!!!</h1>
+    <% } %>
     <% data.files.forEach((file) => { %>
         <div>
             <a href="/myfiles/file/<%= file.id %>">

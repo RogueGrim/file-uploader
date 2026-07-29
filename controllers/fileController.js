@@ -17,6 +17,7 @@ async function createFolder(req, res) {
     };
     try {
         await fileDb.createFolder(data);
+        res.redirect("/myfiles");
     } catch (err) {
         console.log("Unable to create Folder", err);
         res.status(500).redirect("/dashboard");
@@ -80,22 +81,6 @@ async function deleteFolderWithFiles(req, res) {
         res.status(403).redirect("/myfiles");
     }
 }
-//delete an empty folder
-async function deleteEmptyFolder(req, res) {
-    const id = parseInt(req.params.id);
-    try {
-        const folder = await fileDb.getFolderFiles(id);
-        if (req.user.id == folder.userId) {
-            await fileDb.deleteFolder(id);
-            res.redirect("/myfiles");
-        } else {
-            throw new Error("unable to delete folder");
-        }
-    } catch (err) {
-        console.log(err);
-        res.status(403).redirect("/myfiles");
-    }
-}
 
 module.exports = {
     createFolder,
@@ -104,4 +89,5 @@ module.exports = {
     openFolder,
     openFile,
     deleteFile,
+    deleteFolderWithFiles,
 };

@@ -22,14 +22,33 @@
     <% } %>
 </body>
     <script>
-        const button = document.querySelector(".addFolder");
+        //adding folder dialog
+        const addFolder = document.querySelector(".addFolder");
         const div = document.querySelector(".folderContainer")
-        button.addEventListener('click',() => {
-            console.log('click')
+        addFolder.addEventListener('click',() => {
             if(div.classList.contains("hidden")){
                 div.classList.remove("hidden")
             }else{
                 div.classList.add("hidden")
+            }
+        })
+        //deleting folder dialog
+        const deleteFolder = document.querySelector(".delete")
+        const deleteDiv = document.querySelector(".deleteDialog")
+        deleteFolder.addEventListener('click', () => {
+            if(deleteDiv.classList.contains("hidden")){
+                deleteDiv.classList.remove("hidden")
+            }else{
+                deleteDiv.classList.add("hidden")
+            }
+        })
+        //for declining delete
+        const decline = document.querySelector(".decline")
+        decline.addEventListener('click', () => {
+            if(deleteDiv.classList.contains("hidden")){
+                deleteDiv.classList.remove("hidden")
+            }else{
+                deleteDiv.classList.add("hidden")
             }
         })
     </script>
