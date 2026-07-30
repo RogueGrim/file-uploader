@@ -4,6 +4,11 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title><%= file.name %></title>
+        <style>
+            .hidden{
+                display: none;
+            }
+        </style>
     </head>
     <body>
         <%- include("./partials/navbar") %>
@@ -14,7 +19,7 @@
             <p><%= file.encoding %></p>
             <p><%= file.uploadedAt %></p>
             <div>
-                <button>Edit</button>
+                <%- include("./partials/updateFile", { file: file }) %>
                 <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
                     <button>Delete</button>
                 </form>

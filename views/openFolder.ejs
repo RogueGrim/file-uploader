@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= data.name %></title>
+    <style>
+        .hidden{
+            display: none;
+        }
+    </style>
 </head>
 <body>
     <%-include("./partials/navbar") %>
+    <%-include ("./partials/addfiles") %>
     <% if(data.files.length == 0) { %>
         <h1>Empty Folder!!!</h1>
     <% } %>

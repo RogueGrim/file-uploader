@@ -1,4 +1,19 @@
-<form action="/myfiles/upload" method="post" enctype="multipart/form-data">
-    <input type="file" name="file" />
-    <button type="submit">upload</button>
-</form>
+<div>
+    <form action="/myfiles/upload" method="post" enctype="multipart/form-data" class="fileDialog hidden">
+        <input type="file" name="file" required />
+        <button type="submit" class="submit">upload</button>
+    </form>
+    <button class="addFile">Add File</button>
+</div>
+<script>
+    //adding file
+    const addFile = document.querySelector(".addFile");
+    const fileDiv = document.querySelector(".fileDialog");
+    addFile.addEventListener("click", () => {
+        if (fileDiv.classList.contains("hidden")) {
+            fileDiv.classList.remove("hidden");
+        } else {
+            fileDiv.classList.add("hidden");
+        }
+    });
+</script>

@@ -1,4 +1,19 @@
-<form action="/myfiles/updateFolder/<%= folder.id %>" method="post">
-    <input type="text" name="name" placeholder="<%= folder.name %>" />
-    <button type="submit">Submit</button>
-</form>
+<div>
+    <form action="/myfiles/folder/updateFolder/<%= folder.id %>" method="post" class="updateDialog hidden">
+        <input type="text" name="name" placeholder="<%= folder.name %>" />
+        <button type="submit">Submit</button>
+    </form>
+    <button class="edit">Edit</button>
+</div>
+<script>
+    //update Dialog for folder
+    const update = document.querySelector(".edit");
+    const updateDiv = document.querySelector(".updateDialog");
+    update.addEventListener("click", () => {
+        if (updateDiv.classList.contains("hidden")) {
+            updateDiv.classList.remove("hidden");
+        } else {
+            updateDiv.classList.add("hidden");
+        }
+    });
+</script>

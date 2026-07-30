@@ -82,6 +82,43 @@ async function deleteFolderWithFiles(req, res) {
     }
 }
 
+async function updateFolder(req, res) {
+    const data = {
+        id: parseInt(req.params.id),
+        name: req.body.name,
+    };
+    try {
+        const folder = await fileDb.getFolderFiles(data.id);
+        if (req.user.id == folder.userId) {
+            await fileDb.updateFolderName(data);
+            res.redirect("/myfiles");
+        } else {
+            throw new Error("could not rename folder");
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(403).redirect("/myfiles");
+    }
+}
+
+async function updateFile(req, res) {
+    const data = {
+        id: parseInt(req.params.id),
+        name: req.body.name,
+    };
+    try {
+        const file = await fileDb.getFileDetails(data.id);
+        if (req.user.id == file.userId) {
+            await fileDb.updateFileName(data);
+            res.redirect("/myfiles");
+        } else {
+            throw new Error("could not rename file");
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(403).redirect("/myfiles");
+    }
+}
 module.exports = {
     createFolder,
     renderFiles,
@@ -90,4 +127,6 @@ module.exports = {
     openFile,
     deleteFile,
     deleteFolderWithFiles,
+    updateFolder,
+    updateFile,
 };

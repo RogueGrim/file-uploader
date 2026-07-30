@@ -1,4 +1,19 @@
-<form action="/myfiles/updateFile/<%= file.id %>" method="post">
-    <input type="text" name="name" placeholder="<%= file.name %>" />
-    <button type="submit">Submit</button>
-</form>
+<div>
+    <form action="/myfiles/file/updateFile/<%= file.id %>" method="post" class="updateDialog hidden">
+        <input type="text" name="name" placeholder="<%= file.name %>" />
+        <button type="submit">Submit</button>
+    </form>
+    <button class="edit">Edit</button>
+</div>
+<script>
+    //update Dialog for file
+    const update = document.querySelector(".edit");
+    const updateDiv = document.querySelector(".updateDialog");
+    update.addEventListener("click", () => {
+        if (updateDiv.classList.contains("hidden")) {
+            updateDiv.classList.remove("hidden");
+        } else {
+            updateDiv.classList.add("hidden");
+        }
+    });
+</script>

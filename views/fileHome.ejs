@@ -15,23 +15,12 @@
     <% if(locals.user) { %>
         <%- include("./partials/addfiles") %>
         <%- include("./partials/addfolder") %>
-        <button class="addFolder">Add Folder</button>
         <%- include("./partials/fileview") %>
     <% } else { %>
         <h1>Please Log in</h1>
     <% } %>
 </body>
     <script>
-        //adding folder dialog
-        const addFolder = document.querySelector(".addFolder");
-        const div = document.querySelector(".folderContainer")
-        addFolder.addEventListener('click',() => {
-            if(div.classList.contains("hidden")){
-                div.classList.remove("hidden")
-            }else{
-                div.classList.add("hidden")
-            }
-        })
         //deleting folder dialog
         const deleteFolder = document.querySelector(".delete")
         const deleteDiv = document.querySelector(".deleteDialog")

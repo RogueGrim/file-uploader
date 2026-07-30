@@ -1,6 +1,19 @@
-<div class="folderContainer hidden">
-    <form action="/myfiles/addfolder" method="post">
-        <input type="text" name="folder_name" placeholder="Enter Folder Name" />
+<div>
+    <form action="/myfiles/addfolder" method="post" class="folderContainer hidden">
+        <input type="text" name="folder_name" placeholder="Enter Folder Name" required />
         <button type="submit">Submit</button>
     </form>
+    <button class="addFolder">Add Folder</button>
 </div>
+<script>
+    //adding folder dialog
+    const addFolder = document.querySelector(".addFolder");
+    const div = document.querySelector(".folderContainer");
+    addFolder.addEventListener("click", () => {
+        if (div.classList.contains("hidden")) {
+            div.classList.remove("hidden");
+        } else {
+            div.classList.add("hidden");
+        }
+    });
+</script>

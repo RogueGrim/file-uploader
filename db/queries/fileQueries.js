@@ -112,7 +112,6 @@ async function updateFileName(data) {
         where: { id: data.id },
         data: {
             name: data.name,
-            url: data.url,
         },
     });
 }
