@@ -13,32 +13,11 @@
 <body>
     <%- include("./partials/navbar") %>
     <% if(locals.user) { %>
-        <%- include("./partials/addfiles") %>
+        <%- include("./partials/addfiles",{ action: "/myfiles/addfile" }) %>
         <%- include("./partials/addfolder") %>
         <%- include("./partials/fileview") %>
     <% } else { %>
         <h1>Please Log in</h1>
     <% } %>
 </body>
-    <script>
-        //deleting folder dialog
-        const deleteFolder = document.querySelector(".delete")
-        const deleteDiv = document.querySelector(".deleteDialog")
-        deleteFolder.addEventListener('click', () => {
-            if(deleteDiv.classList.contains("hidden")){
-                deleteDiv.classList.remove("hidden")
-            }else{
-                deleteDiv.classList.add("hidden")
-            }
-        })
-        //for declining delete
-        const decline = document.querySelector(".decline")
-        decline.addEventListener('click', () => {
-            if(deleteDiv.classList.contains("hidden")){
-                deleteDiv.classList.remove("hidden")
-            }else{
-                deleteDiv.classList.add("hidden")
-            }
-        })
-    </script>
 </html>

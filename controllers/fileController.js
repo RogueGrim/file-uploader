@@ -7,7 +7,7 @@ async function renderFiles(req, res) {
     if (req.user) {
         data = await fileDb.getAllFiles(req.user.id);
     }
-    res.render("fileHome", { user: req.user, files: data[0].files, folders: data[0].folders });
+    res.render("fileHome", { user: req.user, data: data });
 }
 //crud function to create a folder
 async function createFolder(req, res) {

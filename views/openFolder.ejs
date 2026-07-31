@@ -12,7 +12,7 @@
 </head>
 <body>
     <%-include("./partials/navbar") %>
-    <%-include ("./partials/addfiles") %>
+    <%-include ("./partials/addfiles", { action: "/myfiles/folder/:id/addfile"}) %>
     <% if(data.files.length == 0) { %>
         <h1>Empty Folder!!!</h1>
     <% } %>

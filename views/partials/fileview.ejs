@@ -1,6 +1,6 @@
 <div>
-    <% if(locals.files) { %>
-        <% files.forEach((file) => { %>
+    <% if(locals.data) { %>
+        <% data[0].files.forEach((file) => { %>
             <div>
                 <a href="/myfiles/file/<%= file.id %>">
                     <h1><%= file.name %></h1>
@@ -9,20 +9,16 @@
                 <p><%= file.uploadedAt %></p>
             </div>
         <% }) %>
-    <% } %>
-
-    <% if(locals.folders)  { %>
-        <% folders.forEach((folder) => { %>
+        <% data[0].folders.forEach((folder) => { %>
             <div>
                 <a href="/myfiles/folder/<%= folder.id %>">
                     <h1><%= folder.name %></h1>
                 </a>
                 <p><%= folder.createdAt %></p>
                 <div>
-                    <%- include("./updateFolder", {folder: folder }) %>
+                    <%- include("./updateDialog", { name: folder.name, action: `/myfiles/folder/${folder.id}` }) %>
                     <button class="delete">Delete</button>
                 </div>
-                
                 <%- include("./deleteConfirm", {id: folder.id }) %>
             </div>
         <% }) %>
