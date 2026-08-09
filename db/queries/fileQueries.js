@@ -16,6 +16,7 @@ async function createFolder(data) {
 async function createFile(data) {
     await prisma.file.create({
         data: {
+            userId: data.userId,
             name: data.name,
             size: data.size,
             type: data.type,

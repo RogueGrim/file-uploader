@@ -28,12 +28,24 @@ async function createFolder(req, res) {
 //upload file using multer middleware
 async function uploadFile(req, res) {
     const userId = req.user.id;
+    const fileData = {
+        userId: userId,
+        name: req.file.originalname,
+        type: req.file.mimetype,
+        encoding: req.file.encoding,
+        size: req.file.size,
+        url: `user-${userId}/${req.file.originalname}`,
+    };
     try {
-        const { data, error } = await supabase.storage
-            .from("Files")
-            .upload(`${req.file.originalname}`, req.file.buffer);
+        const { data, error } = await supabase.storage.from("Files").upload(fileData.url, req.file.buffer);
+        await fileDb.createFile(fileData);
     } catch (error) {
-        console.log("Upload Error");
+        console.log("Upload Error:", error);
+        try {
+            await supabase.storage.from("Files").remove(fileData.url);
+        } catch (err) {
+            console.log("Unable to Delete Failed Upload");
+        }
         res.redirect("/myfiles");
     }
     res.redirect("/myfiles");
@@ -43,12 +55,25 @@ async function uploadFile(req, res) {
 async function uploadFileToFolder(req, res) {
     const folderId = parseInt(req.params.id);
     const userId = req.user.id;
+    const fileData = {
+        userId: userId,
+        folderId: folderId,
+        name: req.file.originalname,
+        type: req.file.mimetype,
+        encoding: req.file.encoding,
+        size: req.file.size,
+        url: `user-${userId}/${folderId}/${req.file.originalname}`,
+    };
     try {
-        const { data, error } = await supabase.storage
-            .from("Files")
-            .upload(`${folderId}/${req.file.originalname}`, req.file.buffer);
+        const { data, error } = await supabase.storage.from("Files").upload(fileData.url, req.file.buffer);
+        await fileDb.createFile(fileData);
     } catch (error) {
-        console.log("Upload Error");
+        console.log("Upload Error:", error);
+        try {
+            await supabase.storage.from("Files").remove(fileData.url);
+        } catch (err) {
+            console.log("Unable to Delete Failed Upload");
+        }
         res.redirect(`/myfiles/folder/${folderId}`);
     }
     res.redirect(`/myfiles/folder/${folderId}`);
