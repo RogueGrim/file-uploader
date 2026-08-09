@@ -1,5 +1,6 @@
 const db = require("../db/queries/userQueries");
 const fileDb = require("../db/queries/fileQueries");
+const supabase = require("../lib/supabase");
 
 //function to fetch all files
 async function renderFiles(req, res) {
@@ -26,10 +27,32 @@ async function createFolder(req, res) {
 
 //upload file using multer middleware
 async function uploadFile(req, res) {
-    console.log(req.file, req.body);
+    const userId = req.user.id;
+    try {
+        const { data, error } = await supabase.storage
+            .from("Files")
+            .upload(`${req.file.originalname}`, req.file.buffer);
+    } catch (error) {
+        console.log("Upload Error");
+        res.redirect("/myfiles");
+    }
     res.redirect("/myfiles");
 }
 
+//upload file to a folder
+async function uploadFileToFolder(req, res) {
+    const folderId = parseInt(req.params.id);
+    const userId = req.user.id;
+    try {
+        const { data, error } = await supabase.storage
+            .from("Files")
+            .upload(`${folderId}/${req.file.originalname}`, req.file.buffer);
+    } catch (error) {
+        console.log("Upload Error");
+        res.redirect(`/myfiles/folder/${folderId}`);
+    }
+    res.redirect(`/myfiles/folder/${folderId}`);
+}
 //render the folders files
 async function openFolder(req, res) {
     const id = parseInt(req.params.id);
@@ -123,6 +146,7 @@ module.exports = {
     createFolder,
     renderFiles,
     uploadFile,
+    uploadFileToFolder,
     openFolder,
     openFile,
     deleteFile,

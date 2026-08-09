@@ -13,7 +13,7 @@
 <body>
     <%- include("./partials/navbar") %>
     <% if(locals.user) { %>
-        <%- include("./partials/addfiles",{ action: "/myfiles/addfile" }) %>
+        <%- include("./partials/addfiles",{ action: "/myfiles/upload" }) %>
         <%- include("./partials/addfolder") %>
         <%- include("./partials/fileview") %>
     <% } else { %>
