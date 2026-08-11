@@ -19,7 +19,7 @@
             <p><%= file.encoding %></p>
             <p><%= file.uploadedAt %></p>
             <div>
-                <%- include("./partials/updateDialog", { name: file.name, action:`/myfiles/updateFile/${file.id}` }) %>
+                <%- include("./partials/updateDialog", { name: file.name, action:`/myfiles/file/updateFile/${file.id}` }) %>
                 <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
                     <button>Delete</button>
                 </form>
