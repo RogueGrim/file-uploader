@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title><%= file.name %></title>
         <style>
-            .hidden{
+            .hidden {
                 display: none;
             }
         </style>
@@ -18,12 +18,9 @@
             <p><%= file.type %></p>
             <p><%= file.encoding %></p>
             <p><%= file.uploadedAt %></p>
-            <div>
-                <%- include("./partials/updateDialog", { name: file.name, action:`/myfiles/file/updateFile/${file.id}` }) %>
-                <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
-                    <button>Delete</button>
-                </form>
-            </div>
+            <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
+                <button>Delete</button>
+            </form>
         </div>
     </body>
 </html>

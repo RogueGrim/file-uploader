@@ -132,7 +132,7 @@ async function deleteFolderWithFiles(req, res) {
                 .from("Files")
                 .list(`user-${req.user.id}/${folder.id}`);
             if (error) throw error;
-            const paths = files.map(file => `${folder.id}/${file.name}`);
+            const paths = files.map(file => `user-${req.user.id}/${folder.id}/${file.name}`);
             //generate path to each file in the folder
             if (paths.length > 0) {
                 const { error } = await await supabase.storage.from("Files").remove(paths);
@@ -166,34 +166,6 @@ async function updateFolder(req, res) {
         res.status(403).redirect("/myfiles");
     }
 }
-
-async function updateFile(req, res) {
-    const data = {
-        id: parseInt(req.params.id),
-        name: req.body.name,
-    };
-    try {
-        const file = await fileDb.getFileDetails(data.id);
-        //path if file has folder or not
-        const path = file.folderId
-            ? `user-${req.user.id}/${file.folderId}/${file.name}`
-            : `user-${req.user.id}/${file.folderId}/${file.name}`;
-        //path to rename the file
-        const renamedPath = file.folderId
-            ? `user-${req.user.id}/${file.folderId}/${data.name}`
-            : `user-${req.user.id}/${file.folderId}/${data.name}`;
-        if (req.user.id == file.userId) {
-            await supabase.storage.from("Files").move(path, renamedPath);
-            await fileDb.updateFileName(data);
-            res.redirect("/myfiles");
-        } else {
-            throw new Error("could not rename file");
-        }
-    } catch (err) {
-        console.log(err);
-        res.status(403).redirect("/myfiles");
-    }
-}
 module.exports = {
     createFolder,
     renderFiles,
@@ -204,5 +176,4 @@ module.exports = {
     deleteFile,
     deleteFolderWithFiles,
     updateFolder,
-    updateFile,
 };

@@ -106,17 +106,6 @@ async function updateFolderName(data) {
         data: { name: data.name },
     });
 }
-
-//query to update file name by using file Id
-async function updateFileName(data) {
-    await prisma.file.update({
-        where: { id: data.id },
-        data: {
-            name: data.name,
-        },
-    });
-}
-
 module.exports = {
     createFolder,
     createFile,
@@ -127,5 +116,4 @@ module.exports = {
     getFileDetails,
     getFolderFiles,
     updateFolderName,
-    updateFileName,
 };
