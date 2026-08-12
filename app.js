@@ -1,7 +1,6 @@
 const express = require("express");
 const path = require("node:path");
 const indexRouter = require("./routes/indexRoutes.js");
-const dashRouter = require("./routes/dashboardRoutes.js");
 const homeRouter = require("./routes/homeRoutes.js");
 const passport = require("passport");
 const session = require("express-session");
@@ -32,11 +31,11 @@ app.use(
 );
 app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
+app.use(express.static("public"));
 
 const PORT = 3000;
 
 app.use("/", indexRouter);
-app.use("/dashboard", dashRouter);
 app.use("/myfiles", homeRouter);
 
 app.listen(PORT, () => {

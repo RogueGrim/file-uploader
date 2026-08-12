@@ -4,9 +4,16 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Fil.er</title>
+        <link rel="stylesheet" href="/index.css" />
     </head>
     <body>
         <%- include('./partials/navbar') %>
-        <h1>Welcome To Fil.er</h1>
+        <div class="welcome">
+            <h1>Welcome To Fil.er</h1>
+            <div class="btnDiv">
+                <a href="/register"><button class="indexButton signup">Create An Account</button></a>
+                <a href="/login"><button class="indexButton login">Login</button></a>
+            </div>
+        </div>
     </body>
 </html>

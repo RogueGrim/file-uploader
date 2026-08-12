@@ -4,20 +4,20 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Login</title>
+        <link rel="stylesheet" href="/login.css" />
     </head>
     <body>
         <%- include("./partials/errors") %>
-        <div>
-            <form action="/login" method="post">
-                <div>
-                    <input type="text" name="username" placeholder="User Name" />
-                    <input type="password" name="password" placeholder="password" />
-                </div>
-                <button type="submit">Login</button>
+        <div class="loginPage">
+            <h1>Log In</h1>
+            <form action="/login" method="post" class="loginForm">
+                <input type="text" name="username" placeholder="User Name" />
+                <input type="password" name="password" placeholder="password" />
+                <button type="submit" class="loginBtn">Login</button>
             </form>
-            <div>
+            <div class="newUser">
                 <p>New Here?</p>
-                <a href="/registration"><button>Register Now</button></a>
+                <a href="/registration">Register Now</a>
             </div>
         </div>
     </body>

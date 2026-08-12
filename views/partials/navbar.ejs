@@ -1,16 +1,12 @@
-<nav>
+<link rel="stylesheet" href="/navbar.css">
+<nav class="navigation">
     <h1>Fil.er</h1>
-
-    <div>
-        <a href="/dashboard">Home</a>
-        <a href="/myfiles">My Files</a>
-    </div>
     <% if(locals.user) { %>
-        <a href="/logout"><button>Logout</button></a>
+        <a href="/logout"><button class="navButton">Logout</button></a>
     <% } else { %>
         <div>
-            <a href="/register"> <button>Sign-Up</button> </a>
-            <a href="/login"> <button>Login-In</button> </a>
+            <a href="/register"><button class="navButton signup" >Sign Up</button></a>
+            <a href="/login"> <button class="navButton login" >Log In</button> </a>
         </div>
     <% } %>
 </nav>

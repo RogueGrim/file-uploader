@@ -13,6 +13,7 @@
 <body>
     <%- include("./partials/navbar") %>
     <% if(locals.user) { %>
+        <p> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
         <%- include("./partials/addfiles",{ action: "/myfiles/upload" }) %>
         <%- include("./partials/addfolder") %>
         <%- include("./partials/fileview") %>

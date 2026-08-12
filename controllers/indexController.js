@@ -30,7 +30,7 @@ async function newUser(req, res, next) {
 //used for passport authentication
 async function authenticateUser(req, res, next) {
     passport.authenticate("local", {
-        successRedirect: "/dashboard",
+        successRedirect: "/myfiles",
         failureRedirect: "/login",
         failureMessage: true,
     })(req, res, next);

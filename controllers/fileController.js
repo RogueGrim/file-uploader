@@ -5,10 +5,12 @@ const supabase = require("../lib/supabase");
 //function to fetch all files
 async function renderFiles(req, res) {
     let data = null;
+    let profile = null;
     if (req.user) {
         data = await fileDb.getAllFiles(req.user.id);
+        profile = await db.getProfile(req.user.id);
     }
-    res.render("fileHome", { user: req.user, data: data });
+    res.render("fileHome", { user: req.user, data: data, profile: profile });
 }
 //crud function to create a folder
 async function createFolder(req, res) {
@@ -21,7 +23,7 @@ async function createFolder(req, res) {
         res.redirect("/myfiles");
     } catch (err) {
         console.log("Unable to create Folder", err);
-        res.status(500).redirect("/dashboard");
+        res.status(500).redirect("/myfiles");
     }
 }
 

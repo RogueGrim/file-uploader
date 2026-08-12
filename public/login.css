@@ -1,0 +1,53 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+    height: 100vh;
+}
+
+.loginPage {
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    max-width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+input {
+    padding: 10px;
+    align-self: flex-start;
+    font-weight: bold;
+}
+
+.loginBtn {
+    background-color: rgba(0, 0, 255, 0.5);
+    border: none;
+    border-radius: 5px;
+    width: 100px;
+    height: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.loginBtn:hover {
+    background-color: rgba(0, 0, 255, 1);
+}
+
+.newUser {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
