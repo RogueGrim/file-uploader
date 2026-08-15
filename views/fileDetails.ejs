@@ -4,21 +4,17 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title><%= file.name %></title>
-        <style>
-            .hidden {
-                display: none;
-            }
-        </style>
     </head>
+    <link rel="stylesheet" href="/fileDetails.css" />
     <body>
         <%- include("./partials/navbar") %>
-        <div>
-            <h1><%= file.name %></h1>
-            <p><%= file.size %></p>
-            <p><%= file.type %></p>
-            <p><%= file.encoding %></p>
-            <p><%= file.uploadedAt %></p>
-            <form action="/myfiles/file/deletefile/<%= file.id %>" method="post">
+        <div class="container">
+            <p><span>Name: </span><%= file.name %></p>
+            <p><span>Size: </span> <%= file.size %></p>
+            <p><span>Type: </span><%= file.type %></p>
+            <p><span>Encoding: </span><%= file.encoding %></p>
+            <p><span>Upload Time: </span><%= file.uploadedAt %></p>
+            <form action="/myfiles/file/deletefile/<%= file.id %>" method="post" class="delete">
                 <button>Delete</button>
             </form>
         </div>

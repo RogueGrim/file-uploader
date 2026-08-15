@@ -1,0 +1,33 @@
+.container {
+    padding: 30px 100px 0px 100px;
+}
+
+.title {
+    padding: 1px 50px 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title > p {
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.files {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    row-gap: 10px;
+}
+.name,
+.filename {
+    grid-column: 1/1;
+}
+.size,
+.filesize {
+    grid-column: 2/2;
+}
+.time,
+.filetime {
+    grid-column: 3/3;
+}

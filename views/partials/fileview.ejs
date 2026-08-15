@@ -1,26 +1,26 @@
-<div>
+<link rel="stylesheet" href="/partials.css">
+<div class="files">
+    <p class="name">Name</p>
+    <p class="size">Size</p>
+    <p class="time">Upload Time</p>
     <% if(locals.data) { %>
         <% data[0].files.forEach((file) => { %>
-            <div>
-                <a href="/myfiles/file/<%= file.id %>">
+                <a class="fileName" href="/myfiles/file/<%= file.id %>">
                     <h1><%= file.name %></h1>
                 </a>
-                <p><%= file.size %></p>
-                <p><%= file.uploadedAt %></p>
-            </div>
+                <p class="fileSize"><%= file.size %> KB</p>
+                <p class="fileTime"><%= file.uploadedAt %></p>
         <% }) %>
-        <% data[0].folders.forEach((folder) => { %>
-            <div>
+    <% data[0].folders.forEach((folder) => { %>
+            <div class="folderName">
                 <a href="/myfiles/folder/<%= folder.id %>">
                     <h1><%= folder.name %></h1>
                 </a>
-                <p><%= folder.createdAt %></p>
-                <div>
-                    <%- include("./updateDialog", { name: folder.name, action: `/myfiles/folder/${folder.id}` }) %>
-                    <button class="delete">Delete</button>
-                </div>
-                <%- include("./deleteConfirm", {id: folder.id }) %>
+                <%- include("./updateDialog", { name: folder.name, action: `/myfiles/folder/${folder.id}` }) %>
+                <button class="delete">Delete</button>
             </div>
+            <p class="folderTime"><%= folder.createdAt %></p>
+            <%- include("./deleteConfirm", {id: folder.id }) %>
         <% }) %>
     <% } %>
 </div>

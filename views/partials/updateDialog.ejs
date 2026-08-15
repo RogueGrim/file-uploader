@@ -1,7 +1,8 @@
 <div>
     <form action="<%= action %>" method="post" class="updateDialog hidden">
-        <input type="text" name="name" placeholder="<%= name %>" />
-        <button type="submit">Submit</button>
+        <input type="text" class="folderNameInput" name="name" placeholder="<%= name %>" />
+        <button type="button" class="cancel cancelUpdate">X</button>
+        <button type="submit" class="submit">Submit</button>
     </form>
     <button class="edit">Edit</button>
 </div>
@@ -9,7 +10,16 @@
     //update Dialog for file
     const update = document.querySelector(".edit");
     const updateDiv = document.querySelector(".updateDialog");
+    const cancelUpdate = document.querySelector(".cancelUpdate");
     update.addEventListener("click", () => {
+        if (updateDiv.classList.contains("hidden")) {
+            updateDiv.classList.remove("hidden");
+        } else {
+            updateDiv.classList.add("hidden");
+        }
+    });
+
+    cancelUpdate.addEventListener("click", () => {
         if (updateDiv.classList.contains("hidden")) {
             updateDiv.classList.remove("hidden");
         } else {

@@ -4,26 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= data.name %></title>
-    <style>
-        .hidden{
-            display: none;
-        }
-    </style>
 </head>
+<link rel="stylesheet" href="/openFolder.css">
 <body>
     <%-include("./partials/navbar") %>
-    <%-include ("./partials/addfiles", { action: `/myfiles/folder/${data.id}/upload`}) %>
-    <% if(data.files.length == 0) { %>
-        <h1>Empty Folder!!!</h1>
-    <% } %>
-    <% data.files.forEach((file) => { %>
-        <div>
-            <a href="/myfiles/file/<%= file.id %>">
-                <h1><%= file.name %></h1>
-            </a>
-            <p><%= file.size %></p>
-            <p><%= file.uploadedAt %></p>
+    <div class="container">
+        <div class="title">
+            <p>Your Files</p>
+            <%-include ("./partials/addfiles", { action: `/myfiles/folder/${data.id}/upload`}) %>
         </div>
-    <% }) %>
+        <div class="files">
+            <p class="name">Name</p>
+            <p class="size">Size</p>
+            <p class="time">Upload Time</p>
+            <% if(data.files.length == 0) { %>
+                <h1>Empty Folder!!!</h1>
+            <% } %>
+            <% data.files.forEach((file) => { %>
+                <a class="filename" href="/myfiles/file/<%= file.id %>">
+                    <h1><%= file.name %></h1>
+                </a>
+                <p class="filesize"><%= file.size %> KB</p>
+                <p class="filetime"><%= file.uploadedAt %></p>
+            <% }) %>
+        </div>
+    </div>
 </body>
 </html>

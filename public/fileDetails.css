@@ -1,0 +1,32 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    border: rgba(0, 0, 255, 1) 3px solid;
+    background-color: white;
+    border-radius: 25px;
+    padding: 50px;
+    left: 30%;
+    top: 30%;
+}
+
+p > span {
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.delete {
+    max-width: fit-content;
+    align-self: center;
+}
+
+.delete > button {
+    border: none;
+    padding: 5px;
+    width: 100px;
+    height: 40px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: red;
+}

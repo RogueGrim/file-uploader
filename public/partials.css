@@ -1,0 +1,212 @@
+.addFolder {
+    background-color: none;
+    border: none;
+    padding: 5px;
+    width: 80px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.addFolder:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.addFile {
+    border: none;
+    padding: 5px;
+    width: 80px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 255, 0.5);
+}
+
+.addFile:hover {
+    background-color: rgba(0, 0, 255, 1);
+}
+
+.fileData {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / 4;
+}
+
+.files {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 30px 100px 0px 100px;
+    row-gap: 10px;
+    align-items: center;
+}
+
+.name {
+    grid-column: 1/1;
+    font-weight: bold;
+}
+.size {
+    grid-column: 2/2;
+    font-weight: bold;
+}
+.time {
+    grid-column: 3/3;
+    font-weight: bold;
+}
+
+.fileName {
+    grid-column: 1/1;
+}
+.fileSize {
+    grid-column: 2/2;
+}
+.fileTime {
+    grid-column: 3/3;
+}
+
+.folderName {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    grid-column: 1/1;
+}
+.folderTime {
+    grid-column: 3/3;
+}
+
+.delete {
+    background-color: rgba(0, 0, 255, 0.5);
+    border: none;
+    border-radius: 5px;
+    width: 70px;
+    height: 25px;
+    cursor: pointer;
+}
+.delete:hover {
+    background-color: rgba(0, 0, 255, 1);
+}
+
+.edit {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 5px;
+    width: 70px;
+    height: 25px;
+    cursor: pointer;
+}
+
+.submit {
+    background-color: rgba(0, 0, 255, 0.5);
+    border: none;
+    border-radius: 5px;
+    width: 100px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.folderNameInput {
+    padding: 10px;
+    font-weight: bold;
+}
+
+.fileInput {
+    font-weight: bold;
+}
+.fileInput::file-selector-button {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 5px;
+    width: 100px;
+    height: 40px;
+    cursor: pointer;
+}
+.cancel {
+    display: flex;
+    background-color: red;
+    border-radius: 5px;
+    border: none;
+    font-weight: bolder;
+    align-self: flex-start;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.addFolderDialog {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 50px;
+    border: rgba(0, 0, 255, 1) 3px solid;
+    border-radius: 25px;
+    background-color: white;
+    position: absolute;
+    left: 30%;
+    top: 30%;
+}
+
+.fileDialog {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 50px;
+    border: rgba(0, 0, 255, 1) 3px solid;
+    border-radius: 25px;
+    background-color: white;
+    position: absolute;
+    left: 30%;
+    top: 30%;
+}
+
+.deleteDialog {
+    position: absolute;
+    border: rgba(0, 0, 255, 1) 3px solid;
+    border-radius: 25px;
+    background-color: white;
+    padding: 50px;
+    display: flex;
+    top: 30%;
+    left: 30%;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.deleteBtnDiv {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.decline {
+    display: flex;
+    background-color: red;
+    border-radius: 5px;
+    border: none;
+    font-weight: bolder;
+    align-self: flex-start;
+    padding: 10px;
+    width: 100px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.updateDialog {
+    position: absolute;
+    border: rgba(0, 0, 255, 1) 3px solid;
+    border-radius: 25px;
+    background-color: white;
+    padding: 50px;
+    display: flex;
+    top: 30%;
+    left: 30%;
+    align-items: center;
+    gap: 10px;
+}
+.hidden {
+    display: none;
+}

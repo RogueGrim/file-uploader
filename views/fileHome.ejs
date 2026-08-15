@@ -4,21 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Myfiles</title>
-    <style>
-        .hidden{
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="/home.css">
 </head>
 <body>
     <%- include("./partials/navbar") %>
-    <% if(locals.user) { %>
-        <p> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
-        <%- include("./partials/addfiles",{ action: "/myfiles/upload" }) %>
-        <%- include("./partials/addfolder") %>
-        <%- include("./partials/fileview") %>
-    <% } else { %>
-        <h1>Please Log in</h1>
-    <% } %>
+    <div class="container">
+        <% if(locals.user) { %>
+            <p class="welcome"> Welcome, <%= profile.first_name %> <%= profile.last_name %></p>
+            <div class="header">
+                <p>Your Files</p>
+                <div class="buttons">
+                    <%- include("./partials/addfolder") %>
+                    <%- include("./partials/addfiles",{ action: "/myfiles/upload" }) %>
+                </div>
+            </div>
+            <%- include("./partials/fileview") %>
+        <% } else { %>
+            <h1>Please Log in</h1>
+        <% } %>
+    </div>
 </body>
 </html>
